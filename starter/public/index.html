@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS: : Used to improve UI -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>PaceMates</title>
+
+    <!-- Navigation Menu Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">PaceMates</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="page2.html">Find new ways to run!</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</head>
+
+<body class="bg-light">
+    <div class="container my-5">
+       <!-- Database Status Section -->
+       <h1 class="text-center">Database Connection Status</h1>
+       <div class="text-center">
+           <span id="dbStatus" class="badge bg-success">Connected</span>
+           <img id="loadingGif" class="img-fluid mt-3" src="loading_100px.gif" alt="Loading..." style="display: none;">
+       </div>
+
+       <hr class="my-5">
+        
+        
+
+        <!-- Insert Values into EventInfo -->
+        <h2>Add Events for Your Mates</h2>
+        <form id="insertEventInfo" class="mb-4">
+            <div class="mb-3">
+                <label for="eventId" class="form-label">Event ID:</label>
+                <input type="number" id="eventId" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="eventName" class="form-label">Name:</label>
+                <input type="text" id="eventName" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="runDate" class="form-label">Run Date:</label>
+                <input type="date" id="runDate" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="eventType" class="form-label">Type:</label>
+                <input type="text" id="eventType" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="eventLocation" class="form-label">Location:</label>
+                <input type="text" id="eventLocation" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Insert Event</button>
+        </form>
+        <div id="insertEventInfoMsg"></div>
+
+        <hr class="my-5">
+
+        <!-- EventInfo Table -->
+        <h2>Events</h2>
+        <table id="eventInfoTable" class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Event ID</th>
+                    <th>Name</th>
+                    <th>Run Date</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+            <tbody id="eventInfoTableBody"></tbody>
+        </table>
+
+        <hr class="my-5">
+
+        <!-- EventTypes Table -->
+        <h2>Event Types</h2>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Type</th>
+                    <th>Location</th>
+                </tr>
+            </thead>
+            <tbody id="eventTypesTableBody"></tbody>
+        </table>
+
+        <hr class="my-5">
+
+        <!-- Runner Table -->
+        <h2>Runners</h2>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>User ID</th>
+                    <th>Total Distance</th>
+                    <th>Email</th>
+                    <th>Total Runs</th>
+                    <th>Name</th>
+                </tr>
+            </thead>
+            <tbody id="runnerTableBody"></tbody>
+        </table>
+
+        <hr class="my-5">
+
+        <!-- Update Runner -->
+        <h2>Update Runner</h2>
+        <form id="updateRunnerForm" class="mb-4">
+            <div class="mb-3">
+                <label for="selectRunner" class="form-label">Select Runner:</label>
+                <select id="selectRunner" class="form-control"></select>
+            </div>
+            <div class="mb-3">
+                <label for="updateTotalDistance" class="form-label">Total Distance:</label>
+                <input type="number" id="updateTotalDistance" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="updateTotalRuns" class="form-label">Total Runs:</label>
+                <input type="number" id="updateTotalRuns" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label for="updateEmail" class="form-label">Email:</label>
+                <input type="email" id="updateEmail" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary">Update Runner</button>
+        </form>
+        <div id="updateRunnerResultMsg"></div>
+
+        <hr class="my-5">
+
+        <!-- Challenge Table -->
+        <h2>Challenges</h2>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Challenge ID</th>
+                    <th>Name</th>
+                    <th>Goal</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Distance (km)</th>
+                </tr>
+            </thead>
+            <tbody id="challengeTableBody"></tbody>
+        </table>
+
+        <hr class="my-5">
+
+        <!-- Delete Challenge -->
+        <h2>Delete Challenge</h2>
+        <form id="deleteChallengeForm" class="mb-4">
+            <div class="mb-3">
+                <label for="selectChallenge" class="form-label">Select Challenge:</label>
+                <select id="selectChallenge" class="form-control"></select>
+            </div>
+            <button type="submit" class="btn btn-danger">Delete Challenge</button>
+        </form>
+        <div id="deleteChallengeResultMsg"></div>
+
+        <hr class="my-5">
+
+        <!-- RunCountsTowards Table -->
+        <h2>RunCountsTowards Table</h2>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Run ID</th>
+                    <th>Run Date</th>
+                    <th>Distance</th>
+                    <th>Time</th>
+                    <th>Pace</th>
+                    <th>Challenge ID</th>
+                </tr>
+            </thead>
+        <tbody id="runCountsTableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- Bootstrap JavaScript: Used to improve UI-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- External JavaScript -->
+    <script src="scripts.js"></script>
+</body>
+
+</html>
+

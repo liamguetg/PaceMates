@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS: Used to improve UI -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>Database Application</title>
+</head>
+
+<body class="bg-light">
+
+    <!-- Navigation Menu Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">PaceMates</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="page2.html">Find new ways to run!</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="text-center mb-4">Database Connection Status</h1>
+        <div class="text-center">
+            <span id="dbStatus" class="badge bg-success">Connected</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="mt-4">Find Your Practice Route</h2>
+        <form id="selectRouteForm" class="mb-4">
+            <div class="mb-3">
+                <label for="inputSelection" class="form-label">Input Selection String:</label>
+                <input type="text" id="inputSelection" class="form-control" placeholder="Enter your route">
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+
+        <div id="noResults" class="alert alert-danger d-none">No results found!</div>
+        <table class="table table-bordered">
+            <thead>
+                <tr id="resultHeaders"></tr>
+            </thead>
+            <tbody id="routeTableBody"></tbody>
+        </table>
+    </div>
+
+    <div class="container">
+        <h2 class="mt-4">Find Your Next Race Day</h2>
+        <form id="eventProjection" class="mb-4">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="id" value="event_id" name="Event ID">
+                <label class="form-check-label" for="id">Event ID</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="name" value="name" name="Event Name">
+                <label class="form-check-label" for="name">Event Name</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="date" value="run_date" name="Date">
+                <label class="form-check-label" for="date">Date</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="type" value="type" name="Type">
+                <label class="form-check-label" for="type">Type</label>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Submit</button>
+        </form>
+        <table class="table table-bordered">
+            <thead>
+                <tr id="eventField"></tr>
+            </thead>
+            <tbody id="eventTableBody"></tbody>
+        </table>
+    </div>
+
+    <div class="container">
+        <h2 class="mt-4">Long Races Near Me</h2>
+        <form id="groupingForm" class="mb-4">
+            <button type="submit" id="groupButton" class="btn btn-success">Find Races</button>
+        </form>
+        <table class="table table-bordered">
+            <thead>
+                <tr id="groupingHeaders"></tr>
+            </thead>
+            <tbody id="groupingTableBody"></tbody>
+        </table>
+    </div>
+
+    <div class="container">
+        <h2 class="mt-4">Join Your Friends in Their Races!</h2>
+        <form id="joinForm" class="mb-4">
+            <div class="mb-3">
+                <label for="selectFilter" class="form-label">Filter by:</label>
+                <select id="selectFilter" class="form-select">
+                    <option value="run_date">Event Date</option>
+                    <option value="type">Event Type</option>
+                    <option value="name">Event Name</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="selectInput" class="form-label">Where filter field equals:</label>
+                <input type="text" id="selectInput" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+        <table class="table table-bordered">
+            <thead>
+                <tr id="joinHeaders"></tr>
+            </thead>
+            <tbody id="joinTableBody"></tbody>
+        </table>
+    </div>
+
+    <div class="container">
+        <h2 class="mt-4">Most Events Participated In</h2>
+        <form id="aggHaveForm" class="mb-4">
+            <button type="submit" id="aggHaveButton" class="btn btn-warning">See Competition</button>
+        </form>
+        <table class="table table-bordered">
+            <thead>
+                <tr id="aggHaveHeader"></tr>
+            </thead>
+            <tbody id="aggHaveTableBody"></tbody>
+        </table>
+    </div>
+
+    <div class="container">
+        <h2 class="mt-4">Longest Average Route Lengths</h2>
+        <form id="aggNestedForm" class="mb-4">
+            <button type="submit" id="aggNestedButton" class="btn btn-info">See Competition</button>
+        </form>
+        <table class="table table-bordered">
+            <thead>
+                <tr id="aggNestedHeader"></tr>
+            </thead>
+            <tbody id="aggNestedTableBody"></tbody>
+        </table>
+    </div>
+
+    <div class="container">
+        <h2 class="mt-4">Runners Who Completed All Challenges</h2>
+        <form id="divForm" class="mb-4">
+            <button type="submit" id="divButton" class="btn btn-danger">See Competition</button>
+        </form>
+        <table class="table table-bordered">
+            <thead>
+                <tr id="divHeader"></tr>
+            </thead>
+            <tbody id="divTableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- Bootstrap JavaScript: : Used to improve UI -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Your JavaScript -->
+    <script src="page2Scripts.js"></script>
+</body>
+
+</html>
