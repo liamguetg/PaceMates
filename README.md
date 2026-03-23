@@ -1,6 +1,7 @@
 # PaceMates (Strava-like) - Database Project
 
 Authors: Liam Guetg, Evan Fung, Julian Renzetti
+
 Class Project for CPSC 304 at UBC F2024
 
 PaceMates is a Strava-inspired database-driven web app where runners can track events/routes, participate in challenges, and explore "social" competition results between friends. The project was built for a database course and demonstrates full-stack integration: relational schema design in Oracle + a Node.js/Express backend + a Bootstrap/JavaScript frontend.
