@@ -9,7 +9,7 @@ const validWhereLen = 4;
 // API endpoints
 // Modify or extend these routes based on your project's needs.
 router.get('/check-db-connection', async (req, res) => {
-    const isConnect = await appService.testOracleConnection();
+    const isConnect = await appService.testDbConnection();
     if (isConnect) {
         res.send('connected');
     } else {
@@ -131,60 +131,66 @@ router.post('/delete-challenge', async (req, res) => {
 
 
 
-// valid format to be received is a single field in the body called query,
-// containing a string in the format "FIELD OPERATOR VALUE" connected with AND or OR
+// Body: { query: string } where query is tokens: FIELD OP VALUE [ AND|OR FIELD OP VALUE ... ]
+// PostgreSQL placeholders are $1, $2, ... (values passed separately; identifiers come only from the whitelist).
 router.post("/route-selection", async (req, res) => {
     const validFields = ["route_id", "name", "length", "location"];
     const validOperators = ["=", ">", "<"];
     const validLogic = ["and", "or"];
-    let validatedWhere = `SELECT * FROM route WHERE `;
-    let values = [];
+    let validatedWhere = "SELECT * FROM route WHERE ";
+    const values = [];
     const { query } = req.body;
 
-    // match either string that does not contain whitespace or ", or match everything between quotations that is not equal to "
-    const regex = /([^\s"]|"[^"]*")+/g
+    if (query === undefined || query === null || typeof query !== "string") {
+        return res.status(400).json({ success: false });
+    }
+
+    const regex = /([^\s"]|"[^"]*")+/g;
     let validationList = query.match(regex);
+    if (!validationList || validationList.length === 0) {
+        return res.status(400).json({ success: false });
+    }
 
-    validationList = validationList.map((queryItem) => {
-        return queryItem.replace(/"/gi, '');
-    })
+    validationList = validationList.map((queryItem) => queryItem.replace(/"/gi, ""));
 
-    if ((validationList.length - 3) % validWhereLen != 0) {
+    if ((validationList.length - 3) % validWhereLen !== 0) {
         return res.status(400).json({ success: false });
     }
 
     for (let i = 0; i < validationList.length; i++) {
-        let elementNum = i % validWhereLen;
+        const elementNum = i % validWhereLen;
+        const token = validationList[i];
         switch (elementNum) {
-            case 0:
-                if (!validFields.includes(validationList[i].toLowerCase())) {
+            case 0: {
+                const field = token.toLowerCase();
+                if (!validFields.includes(field)) {
                     return res.status(400).json({ success: false });
-                } else {
-                    validatedWhere = validatedWhere.concat(validationList[i], ` `);
                 }
+                validatedWhere += `${field} `;
                 break;
+            }
             case 1:
-                if (!validOperators.includes(validationList[i])) {
+                if (!validOperators.includes(token)) {
                     return res.status(400).json({ success: false });
-                } else {
-                    validatedWhere = validatedWhere.concat(validationList[i], ` `);
                 }
+                validatedWhere += `${token} `;
                 break;
             case 2:
-                validatedWhere = validatedWhere.concat(`:`, values.length.toString(), ` `);
-                values.push(validationList[i]);
+                validatedWhere += `$${values.length + 1} `;
+                values.push(token);
                 break;
-            case 3:
-                if (!validLogic.includes(validationList[i].toLowerCase())) {
+            case 3: {
+                const logic = token.toLowerCase();
+                if (!validLogic.includes(logic)) {
                     return res.status(400).json({ success: false });
-                } else {
-                    validatedWhere = validatedWhere.concat(validationList[i], ` `);
                 }
+                validatedWhere += `${logic.toUpperCase()} `;
                 break;
+            }
         }
     }
 
-    selectedData = await appService.fetchSelectedData(validatedWhere, values);
+    const selectedData = await appService.fetchSelectedData(validatedWhere, values);
     return res.json({ data: selectedData });
 });
 

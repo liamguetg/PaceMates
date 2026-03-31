@@ -1,15 +1,15 @@
 {
-  "name": "node_demo_project",
+  "name": "paceMatesProject",
   "version": "1.0.0",
-  "description": "The sample Node.js project for CPSC304.",
+  "description": "PaceMates",
   "main": "server.js",
   "keywords": [],
   "author": {
-    "name": "Zoe Yuan"
+    "name": "Liam Guetg, Evan Fung, Julian Renzetti"
   },
   "license": "ISC",
   "dependencies": {
     "express": "^4.17.3",
-    "oracledb": "^5.2.0"
+    "pg": "^8.16.3"
   }
 }
