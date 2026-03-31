@@ -3,13 +3,6 @@
  * Each function serves to process data on the frontend:
  *      - Before sending requests to the backend.
  *      - After receiving responses from the backend.
- * 
- * To tailor them to your specific needs,
- * adjust or expand these functions to match both your 
- *   backend endpoints 
- * and 
- *   HTML structure.
- * 
  */
 
 
@@ -36,123 +29,6 @@ async function checkDbConnection() {
         });
 }
 
-// Fetches data from the demotable and displays it.
-// async function fetchAndDisplayUsers() {
-//     const tableElement = document.getElementById('demotable');
-//     const tableBody = tableElement.querySelector('tbody');
-
-//     const response = await fetch('/demotable', {
-//         method: 'GET'
-//     });
-
-//     const responseData = await response.json();
-//     const demotableContent = responseData.data;
-
-//     // Always clear old, already fetched data before new fetching process.
-//     if (tableBody) {
-//         tableBody.innerHTML = '';
-//     }
-
-//     demotableContent.forEach(user => {
-//         const row = tableBody.insertRow();
-//         user.forEach((field, index) => {
-//             const cell = row.insertCell(index);
-//             cell.textContent = field;
-//         });
-//     });
-// }
-
-// // This function resets or initializes the demotable.
-// async function resetDemotable() {
-//     const response = await fetch("/initiate-demotable", {
-//         method: 'POST'
-//     });
-//     const responseData = await response.json();
-
-//     if (responseData.success) {
-//         const messageElement = document.getElementById('resetResultMsg');
-//         messageElement.textContent = "demotable initiated successfully!";
-//         fetchTableData();
-//     } else {
-//         alert("Error initiating table!");
-//     }
-// }
-
-// // Inserts new records into the demotable.
-// async function insertDemotable(event) {
-//     event.preventDefault();
-
-//     const idValue = document.getElementById('insertId').value;
-//     const nameValue = document.getElementById('insertName').value;
-
-//     const response = await fetch('/insert-demotable', {
-//         method: 'POST',
-//         headers: {
-//             'Content-Type': 'application/json'
-//         },
-//         body: JSON.stringify({
-//             id: idValue,
-//             name: nameValue
-//         })
-//     });
-
-//     const responseData = await response.json();
-//     const messageElement = document.getElementById('insertResultMsg');
-
-//     if (responseData.success) {
-//         messageElement.textContent = "Data inserted successfully!";
-//         fetchTableData();
-//     } else {
-//         messageElement.textContent = "Error inserting data!";
-//     }
-// }
-
-// // Updates names in the demotable.
-// async function updateNameDemotable(event) {
-//     event.preventDefault();
-
-//     const oldNameValue = document.getElementById('updateOldName').value;
-//     const newNameValue = document.getElementById('updateNewName').value;
-
-//     const response = await fetch('/update-name-demotable', {
-//         method: 'POST',
-//         headers: {
-//             'Content-Type': 'application/json'
-//         },
-//         body: JSON.stringify({
-//             oldName: oldNameValue,
-//             newName: newNameValue
-//         })
-//     });
-
-//     const responseData = await response.json();
-//     const messageElement = document.getElementById('updateNameResultMsg');
-
-//     if (responseData.success) {
-//         messageElement.textContent = "Name updated successfully!";
-//         fetchTableData();
-//     } else {
-//         messageElement.textContent = "Error updating name!";
-//     }
-// }
-
-// // Counts rows in the demotable.
-// // Modify the function accordingly if using different aggregate functions or procedures.
-// async function countDemotable() {
-//     const response = await fetch("/count-demotable", {
-//         method: 'GET'
-//     });
-
-//     const responseData = await response.json();
-//     const messageElement = document.getElementById('countResultMsg');
-
-//     if (responseData.success) {
-//         const tupleCount = responseData.count;
-//         messageElement.textContent = `The number of tuples in demotable: ${tupleCount}`;
-//     } else {
-//         alert("Error in count demotable!");
-//     }
-// }
 
 async function fetchAndDisplayEventInfo() {
 
@@ -379,183 +255,20 @@ async function fetchAndDisplayRunsInChallenge() {
     });
 }
 
-// async function selectRoutes(event) {
-//     event.preventDefault();
-//     const selectionString = document.getElementById("inputSelection").value;
-//     if (selectionString === "") {
-//         alert("No empty strings allowed");
-//         return;
-//     }
-//     const response = await fetch("/route-selection", {
-//         method: 'POST',
-//         body: JSON.stringify({ query: selectionString }),
-//         headers: { 'Content-Type': 'application/json' }
-//     });
-//     if (!response.ok) {
-//         alert(`Error: Invalid Selection String. Example of valid selection string: name = "Sea Wall" or length > 9`);
-//         return;
-//     }
-//     const responseData = await response.json();
-
-//     const tableBody = document.getElementById('routeTableBody');
-//     const tableHeaders = document.getElementById('resultHeaders');
-//     const noResult = document.getElementById('noResults');
-
-//     if (tableBody) tableBody.innerHTML = '';
-//     if (tableHeaders) tableHeaders.innerHTML = '';
-//     if (noResult) noResult.innerHTML = '';
-
-
-//     // todo: fix messsage when no results are found
-//     if (responseData.data.length === 0) {
-//         const noResultsCell = document.createElement('div');
-//         noResultsCell.textContent = "No results found";
-//         noResult.appendChild(noResultsCell);
-//         return;
-//     }
-
-//     const routes = responseData.data;
-
-//     const headers = ["Route ID", "Name", "Length", "Location"];
-
-//     const headRow = tableHeaders;
-//     headers.forEach(header => {
-//         const headerCell = document.createElement('th');
-//         headerCell.textContent = header;
-//         tableHeaders.appendChild(headerCell);
-//     });
-
-//     routes.forEach(route => {
-//         const row = tableBody.insertRow();
-//         route.forEach(field => {
-//             const cell = row.insertCell();
-//             cell.textContent = field;
-//         });
-//     });
-// }
-
-// async function updateEventTable(event) {
-//     event.preventDefault();
-//     const boxIDs = ["id", "name", "date", "type"];
-//     projectionFields = [];
-//     displayFields = [];
-//     for (let id of boxIDs) {
-//         if (document.getElementById(`${id}`).checked) {
-//             projectionFields.push(document.getElementById(`${id}`).value);
-//             displayFields.push(document.getElementById(`${id}`).name);
-//         }
-//     }
-
-//     if (projectionFields.length === 0) {
-//         alert("Please select at least one field");
-//         return;
-//     }
-
-//     const response = await fetch("/event-projection", {
-//         method: 'POST',
-//         body: JSON.stringify({ projection: projectionFields }),
-//         headers: { 'Content-Type': 'application/json' }
-//     });
-
-//     const responseData = await response.json();
-
-//     const tableBody = document.getElementById('eventTableBody');
-//     const tableHeaders = document.getElementById('eventField');
-
-//     const events = responseData.data;
-
-//     if (tableBody) tableBody.innerHTML = '';
-//     if (tableHeaders) tableHeaders.innerHTML = '';
-
-
-//     displayFields.forEach(projection => {
-//         const headerCell = document.createElement('th');
-//         headerCell.textContent = projection;
-//         tableHeaders.appendChild(headerCell);
-//     });
-
-//     events.forEach(singleEvent => {
-//         const row = tableBody.insertRow();
-//         singleEvent.forEach(field => {
-//             const cell = row.insertCell();
-//             cell.textContent = field;
-//         });
-//     });
-// }
-
-// async function displayGrouping(event) {
-//     event.preventDefault();
-
-//     button = document.getElementById("groupButton");
-//     if (button.value === "false") {
-//         header.innerHTML = '';
-//         body.innerHTML = '';
-//         document.getElementById("groupButton").textContent = "Find Races";
-//         button.value = "true";
-//         return;
-//     } else {
-//         document.getElementById("groupButton").textContent = "Close";
-//         button.value = "false";
-//     }
-
-//     const response = await fetch("/city-grouping", {
-//         method: 'GET',
-//         headers: { 'Content-Type': 'application/json' }
-//     });
-//     groupings = await response.json();
-//     groupData = groupings.data;
-
-//     header = document.getElementById("groupingHeaders");
-//     body = document.getElementById("groupingTableBody");
-
-//     displayFields = ["City", "Longest Route"];
-//     displayFields.forEach(field => {
-//         const headerCell = document.createElement('th');
-//         headerCell.textContent = field;
-//         header.appendChild(headerCell);
-//     });
-
-//     groupData.forEach(singleEvent => {
-//         const row = body.insertRow();
-//         singleEvent.forEach(field => {
-//             const cell = row.insertCell();
-//             cell.textContent = field;
-//         });
-//     });
-
-// }
-
-
-
-
-
 
 
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
-// Add or remove event listeners based on the desired functionalities.
 window.onload = function () {
     checkDbConnection();
-    // fetchTableData();
+
     fetchAndDisplayEventInfo();
     fetchAndDisplayEventTypes();
     fetchAndDisplayRunners();
     fetchAndDisplayChallenges();
     fetchAndDisplayRunsInChallenge();
-    // document.getElementById("resetDemotable").addEventListener("click", resetDemotable);
-    // document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
-    // document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
-    // document.getElementById("countDemotable").addEventListener("click", countDemotable);
     document.getElementById('insertEventInfo').addEventListener('submit', insertEventInfo);
     document.getElementById('updateRunnerForm').addEventListener('submit', updateRunner);
     document.getElementById('deleteChallengeForm').addEventListener('submit', deleteChallenge);
-    // document.getElementById("selectRouteForm").addEventListener("submit", selectRoutes);
-    // document.getElementById("eventProjection").addEventListener("submit", updateEventTable);
-    // document.getElementById("groupingForm").addEventListener("submit", displayGrouping);
 };
 
-// General function to refresh the displayed table data. 
-// You can invoke this after any table-modifying operation to keep consistency.
-// function fetchTableData() {
-//     fetchAndDisplayUsers();
-// }
