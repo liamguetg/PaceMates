@@ -9,6 +9,7 @@ const pool = new Pool({
     database: envVariables.DB_NAME,
     user: envVariables.DB_USER,
     password: envVariables.DB_PASSWORD,
+    ssl: { rejectUnauthorized: false }, // required for many RDS setups
     max: 5,
     idleTimeoutMillis: 10000
 });
